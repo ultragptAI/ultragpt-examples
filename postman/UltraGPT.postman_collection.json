@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "UltraGPT API examples",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Starter requests for the UltraGPT API (OpenAI- and Anthropic-compatible).\n\nSet the `api_key` and `model` collection variables locally \u2014 use Postman's *Current value* so the key is never synced \u2014 and pick `model` from https://developers.ultragpt.pro/models.\n\nRequests that generate output are billed from your credit balance, including requests made with ugpt_test_ keys.\n\nReference: https://developers.ultragpt.pro/docs"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.ultragpt.pro/v1",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "model",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "List models",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/models",
+            "description": "Models your key can use. Optional filters: type, supported_parameters, input_modalities, output_modalities. Generates no tokens."
+          }
+        },
+        {
+          "name": "Calling key (limits and spend)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/key",
+            "description": "Rate limits, spend limit and spend per period of the calling key."
+          }
+        },
+        {
+          "name": "Credit balance",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/credits",
+            "description": "Credit balance and lifetime totals."
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenAI-compatible",
+      "item": [
+        {
+          "name": "Chat completion",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/chat/completions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"{{model}}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Say hello in one sentence.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Billed request."
+          }
+        },
+        {
+          "name": "Chat completion (streaming)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/chat/completions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"{{model}}\",\n  \"stream\": true,\n  \"stream_options\": {\n    \"include_usage\": true\n  },\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a short haiku about APIs.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Server-sent events ending in `data: [DONE]`. Billed request."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anthropic-compatible",
+      "item": [
+        {
+          "name": "Create message",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/messages",
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "x-api-key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{api_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "anthropic-version",
+                "value": "2023-06-01"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"{{model}}\",\n  \"max_tokens\": 256,\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Say hello in one sentence.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Anthropic Messages API format. `max_tokens` is required. Billed request."
+          }
+        }
+      ]
+    }
+  ]
+}
