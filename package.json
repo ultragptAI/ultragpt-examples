@@ -1,0 +1,21 @@
+{
+  "name": "ultragpt-examples",
+  "private": true,
+  "description": "Runnable examples for the UltraGPT API (OpenAI- and Anthropic-compatible).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "chat": "node javascript/chat.mjs",
+    "stream": "node javascript/stream.mjs",
+    "anthropic": "node javascript/anthropic.mjs",
+    "anthropic:stream": "node javascript/anthropic-stream.mjs",
+    "check": "bash scripts/check.sh",
+    "smoke": "bash scripts/smoke-test.sh"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "openai": "^7.71.0"
+  }
+}
